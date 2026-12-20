@@ -8,6 +8,7 @@ A lean multi-agent workflow for Claude Code. Say **"Ekip ile yap"** ("do it with
 - **Sonnet** workers do routine implementation and review.
 - A **Haiku** scout only searches and summarizes; it never decides.
 - An **Opus** verifier independently checks critical findings and risky changes.
+- **Gemini** (the Antigravity CLI, `agy`) does web research and image generation on a Google AI Pro subscription, with no API billing.
 
 A real Agent Team is only formed in the two cases where teammates arguing with each other pays off. Everything else runs in one session or with cheap subagents.
 
@@ -33,6 +34,7 @@ A real Agent Team is only formed in the two cases where teammates arguing with e
 | `uygulayici` (implementer) | Sonnet | writes | routine implementation in its own files, smallest diff |
 | `inceleyici` (examiner) | Sonnet | read-only (by instruction)¹ | one review lens, or one bug hypothesis |
 | `dogrulayici` (verifier) | Opus | read-only (by instruction)¹ | verifies claims by running things itself |
+| Gemini (`agy`) | Neon medium (Carbon/Helium medium) | read-only for research (`--mode plan`); images write to one output folder | current web research, image generation |
 
 ¹ They have Bash so they can run tests and `git diff`; not writing files is enforced by their instructions, not by a tool restriction.
 
@@ -62,6 +64,18 @@ Limits:
    ```
 
 You can also call it by hand with `/ekip:ekip <task>`.
+
+## Gemini (optional)
+
+For web research and image generation the lead calls Gemini from Bash through the official Antigravity CLI. Mostly `gemini-4-neon-medium`; `gemini-4-carbon-medium` for long, deep research; `gemini-helium-medium` for quick lookups.
+
+- **Requirements:** `agy` installed and signed in with a Google AI Pro account (`agy --version`, `agy models`). Without it, Ekip falls back to Claude's own WebSearch.
+- **No API key, no billing.** `--dangerously-skip-permissions` is never used; research runs in read-only plan mode.
+- **Terms:** Antigravity's Additional Terms, rewritten in December 2026, allow calling the CLI headless as a tool from another agent. Reusing agy's credentials in other software and using agy as a raw model proxy are not allowed, so each call gives Gemini one whole task.
+- **Images:** Google often answers "No capacity available" (503) or 429. Ekip retries once, then hands you the prompt so you can generate it yourself in Gemini or Flow.
+- **Video:** out of scope for now.
+- Gemini output counts as unverified; critical findings go to the Opus verifier.
+- To cut permission prompts, add `"Bash(agy -p:*)"` and `"Bash(agy models)"` to your `permissions.allow`.
 
 ## Trigger phrases
 

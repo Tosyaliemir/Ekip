@@ -1,5 +1,12 @@
 # Değişiklik günlüğü / Changelog
 
+## 0.3.0 - 2026-12-20
+
+Gemini joins the team through the Antigravity CLI. / Gemini, Antigravity CLI ile ekibe katıldı.
+
+- **Skill:** new section 3b. The lead calls `agy -p` from Bash for web research (`--mode plan`, read-only) and image generation (`--mode accept-edits`, one output folder only), on the Google AI Pro subscription. Models at medium effort: Neon by default, Carbon for long deep research, Helium for quick lookups. One whole task per call, per Antigravity's December 2026 terms. Never `--dangerously-skip-permissions`. One retry on capacity/quota errors, then fall back (WebSearch for research; the prompt goes to the user for images). Gemini output is treated as unverified. Video is out of scope.
+- **README (both languages):** Gemini role, requirements, terms and limits.
+
 ## 0.2.1 - 2026-11-23
 
 Fixes from a second independent review. / İkinci bağımsız incelemeden gelen düzeltmeler.

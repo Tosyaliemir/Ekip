@@ -10,6 +10,7 @@ Claude Code için yalın bir çoklu ajan iş akışı. Bir oturumda **"Ekip ile 
 - **Sonnet** işçiler rutin uygulamayı ve incelemeyi yapar.
 - **Haiku** keşifçi yalnızca arar ve özetler; asla karar vermez.
 - **Opus** doğrulayıcı, kritik bulguları ve riskli değişiklikleri bağımsız olarak kontrol eder.
+- **Gemini** (Antigravity CLI, `agy`) web araştırması ve görsel üretimi yapar; Google AI Pro aboneliğiyle çalışır, API ücreti yok.
 
 Gerçek bir Agent Team yalnızca birbirine itiraz etmenin işe yaradığı iki durumda kurulur. Geri kalan her şey tek oturumda ya da ucuz subagent'larla yapılır.
 
@@ -35,6 +36,7 @@ Gerçek bir Agent Team yalnızca birbirine itiraz etmenin işe yaradığı iki d
 | `uygulayici` | Sonnet | yazabilir | kendi dosyalarında, en küçük diff ile rutin uygulama |
 | `inceleyici` | Sonnet | salt okunur (talimatla)¹ | tek bir mercekle inceleme ya da tek bir hata hipotezi |
 | `dogrulayici` | Opus | salt okunur (talimatla)¹ | iddiaları kendisi çalıştırarak doğrular |
+| Gemini (`agy`) | Neon medium (Carbon/Helium medium) | araştırmada salt okunur (`--mode plan`), görselde yalnızca çıktı klasörü | güncel web araştırması, görsel üretimi |
 
 ¹ Test ve `git diff` çalıştırabilmeleri için Bash'leri var; dosya yazmamaları araç kısıtıyla değil, talimatla sağlanıyor.
 
@@ -64,6 +66,18 @@ Sınırlar:
    ```
 
 Elle çağırmak için `/ekip:ekip <görev>` de kullanılabilir.
+
+## Gemini (isteğe bağlı)
+
+Lider, web araştırması ve görsel üretimi için Gemini'yi resmi Antigravity CLI ile Bash'ten çağırır. Çoğunlukla `gemini-4-neon-medium`; uzun ve derin araştırmada `gemini-4-carbon-medium`, kısa aramalarda `gemini-helium-medium`.
+
+- **Gerekenler:** `agy` kurulu ve Google AI Pro hesabıyla giriş yapılmış olmalı (`agy --version`, `agy models`). Yoksa Ekip, Claude'un kendi WebSearch'üyle devam eder.
+- **API anahtarı ve ücret yok.** `--dangerously-skip-permissions` hiç kullanılmaz; araştırma salt okunur modda yapılır.
+- **Kurallar:** Antigravity'nin Aralık 2026'da güncellenen ek koşulları, CLI'ı başka bir ajandan araç olarak çağırmaya izin veriyor. agy'nin giriş bilgilerini başka yazılımda kullanmak ve agy'yi çıplak model vekili gibi kullanmak yasak; bu yüzden her çağrıda Gemini'ye bütün bir iş verilir.
+- **Görsel:** Google tarafında sık sık "No capacity available" (503) ya da 429 hatası çıkıyor. Ekip bir kez yeniden dener, olmazsa istemi sana verir; görseli Gemini ya da Flow'da kendin üretebilirsin.
+- **Video:** şimdilik kapsam dışı.
+- Gemini'nin çıktısı doğrulanmamış sayılır; kritik bulgular Opus doğrulayıcıya gider.
+- İzin istemlerini azaltmak için `permissions.allow` listene `"Bash(agy -p:*)"` ve `"Bash(agy models)"` ekleyebilirsin.
 
 ## Tetikleyen ifadeler
 

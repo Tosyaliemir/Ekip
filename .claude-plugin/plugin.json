@@ -1,8 +1,8 @@
 {
   "name": "ekip",
   "displayName": "Ekip",
-  "version": "0.2.1",
-  "description": "Lean multi-agent workflow for Claude Code. Say \"Ekip ile yap\": the Opus session leads, Sonnet workers implement and review, Haiku scouts search, Opus verifies. Agent teams only where they pay off.",
+  "version": "0.3.0",
+  "description": "Lean multi-agent workflow for Claude Code. Say \"Ekip ile yap\": the Opus session leads, Sonnet workers implement and review, Haiku scouts search, Opus verifies, Gemini (Antigravity CLI) researches the web and makes images. Agent teams only where they pay off.",
   "author": {
     "name": "Tosyaliemir",
     "url": "https://github.com/Tosyaliemir"
