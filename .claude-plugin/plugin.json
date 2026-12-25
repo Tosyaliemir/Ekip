@@ -1,8 +1,8 @@
 {
   "name": "ekip",
   "displayName": "Ekip",
-  "version": "0.2.1",
-  "description": "Lean multi-agent workflow for Claude Code. Say \"Ekip ile yap\": the Opus session leads, Sonnet workers implement and review, Haiku scouts search, Opus verifies. Agent teams only where they pay off.",
+  "version": "0.4.0",
+  "description": "Small agent team for Claude Code. Say \"Ekip ile yap\": your session leads, Sonnet workers code, review and research, Opus verifies risky work.",
   "author": {
     "name": "Tosyaliemir",
     "url": "https://github.com/Tosyaliemir"
@@ -10,5 +10,9 @@
   "homepage": "https://github.com/Tosyaliemir/ekip",
   "repository": "https://github.com/Tosyaliemir/ekip",
   "license": "MIT",
-  "keywords": ["agent-teams", "subagents", "orchestration", "model-routing", "turkish"]
+  "keywords": [
+    "subagents",
+    "orchestration",
+    "turkish"
+  ]
 }

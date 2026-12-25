@@ -8,20 +8,6 @@ permissions:
   contents: read
 
 jobs:
-  hooks:
-    name: hooks (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - run: node --test tests/hooks.test.mjs
-
   validate:
     name: claude plugin validate
     runs-on: ubuntu-latest
