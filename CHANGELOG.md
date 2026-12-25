@@ -1,5 +1,15 @@
 # Değişiklik günlüğü / Changelog
 
+## 0.4.0 - 2026-12-25
+
+Sıfırdan sadeleştirildi. / Rewritten to be small.
+
+- Skill 11,6 KB'tan yaklaşık 3 KB'a indi.
+- Takım modu, `kesif`, iki hook, testleri ve örnek ayarlar kalktı: takım modu ve kalite kapısı hiç kullanılmamıştı, tetikleme skill açıklamasıyla yapılıyor.
+- `dogrulayici`, `inceleyici` ile birleşti; doğrulamada `model: "opus"` verilir.
+- `arastirmaci` eklendi: web araştırması artık yaklaşık dört kat büyük bağlamla başlayan `general-purpose` ajanına gitmiyor.
+- Tek README.
+
 ## 0.3.0 - 2026-12-20
 
 Gemini joins the team through the Antigravity CLI. / Gemini, Antigravity CLI ile ekibe katıldı.
